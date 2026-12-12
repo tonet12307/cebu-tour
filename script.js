@@ -13,7 +13,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 // preloader
 let pc=0;const pt=setInterval(()=>{pc=Math.min(100,pc+Math.random()*14+5);$('#pn').textContent=Math.floor(pc)+'%';$('#pre i').style.width=pc+'%';if(pc>=100){clearInterval(pt);setTimeout(()=>{$('#pre').classList.add('done');document.body.classList.add('go')},300)}},80);
 // hero letter animation
-let n=0;const split=el=>[...el.childNodes].forEach(x=>{if(x.nodeType===3){const f=document.createDocumentFragment();[...x.textContent].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--n',n++);s.innerHTML=c===' '?'&nbsp;':c;f.append(s)});x.replaceWith(f)}else if(x.nodeType===1&&x.tagName!=='BR')split(x)});split($('.hero h1'));
+let n=0;const split=el=>[...el.childNodes].forEach(x=>{if(x.nodeType===3){const f=document.createDocumentFragment();x.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const ws=document.createElement('span');ws.className='w';[...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--n',n++);s.textContent=c;ws.append(s)});f.append(ws)});x.replaceWith(f)}else if(x.nodeType===1&&x.tagName!=='BR')split(x)});split($('.hero h1'));
 // typing
 const roles=['BSIT Student','Front-end Developer','Future IT Professional','Lifelong Learner'];let ri=0,ci=0,del=false;const ty=$('.typed');(function tick(){const w=roles[ri];ty.textContent=w.slice(0,ci+=del?-1:1);let d=del?40:90;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(tick,d)})();
 // reveal
